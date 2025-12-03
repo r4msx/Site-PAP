@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PAP - Gonçalo Ramos | Animação em Multimédia</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #3b82f6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-bottom: 2px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    nav {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+    }
+
+    /* Animação dos cartões */
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    section {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Cartões respondem ao hover */
+    section:hover {
+      transform: translateY(-15px) scale(1.03) rotate(-1deg);
+      box-shadow: 0 12px 30px rgba(59,130,246,0.35);
+    }
+
+    /* Seção de vídeo central */
+    .video-section {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      box-shadow: 0 0 20px rgba(59,130,246,0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .video-section:hover {
+      transform: translateY(-15px) scale(1.03) rotate(-1deg);
+      box-shadow: 0 15px 35px rgba(59,130,246,0.4);
+    }
+
+    h2 { margin-bottom: 0.8rem; }
+
+    p, li {
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    .video-container {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s, filter 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 3rem;
+    }
+      
+      /* Animação suave apenas no fundo do header */
+    @keyframes headerGlow {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.15); }
+      100% { filter: brightness(1); }
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(0,0,0,0));
+      animation: headerGlow 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PAP — Gonçalo Ramos</h1>
+    <p>Animação em Multimédia</p>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#video">Vídeo</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="sobre">
+      <h2>Sobre o Projeto</h2>
+      <p>O projeto de Gonçalo Ramos explora a fusão entre arte e tecnologia através da animação digital. Utiliza motion design, animação 3D e interatividade para criar experiências visuais envolventes.</p>
+    </section>
+
+    <section id="video" class="video-section">
+      <h2>Vídeo da PAP</h2>
+      <div class="video-container">
+        <video controls poster="https://via.placeholder.com/800x450.png?text=PAP+Gonçalo+Ramos">
+          <source src="imagens/falas animação_mixdown (1) (1) (1).mp4">
+          O seu navegador não suporta vídeo HTML5.
+        </video>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <h2>Galeria</h2>
+      <div class="gallery">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Adobe_After_Effects_CC_icon.svg/500px-Adobe_After_Effects_CC_icon.svg.png" alt="Projeto 1">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/500px-Adobe_Illustrator_CC_icon.svg.png" alt="Projeto 2">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Adobe_Premiere_Pro_CC_icon.svg/500px-Adobe_Premiere_Pro_CC_icon.svg.png" alt="Projeto 3">
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Para mais informações sobre o PAP de Gonçalo Ramos:</p>
+      <p><strong>Email:</strong> 18278@aesmi.pt</p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 Abel Salazar — Professora Carla Donzila 2025/26
+  </footer>
+
+</body>
+</html>
